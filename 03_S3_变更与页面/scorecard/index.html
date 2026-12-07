@@ -60,12 +60,12 @@
     <h1>财务风险可解释记分卡</h1>
     <p>题目E｜上市公司财务风险预警 · 演示登录</p>
     <label>学号</label>
-    <input id="user" value="20260001" autocomplete="username" />
+    <input id="user" value="202364069" autocomplete="username" />
     <label>密码</label>
     <input id="pwd" type="password" value="20261015" autocomplete="current-password" />
     <div class="err" id="err"></div>
     <button onclick="doLogin()">登录系统</button>
-    <div class="hint">演示账号：学号 <b>20260001</b>，密码 <b>20261015</b>。<br/>登录后方可查询公司风险分、等级、Top3驱动与三年趋势。</div>
+    <div class="hint">演示账号：学号 <b>202364069</b>，密码 <b>20261015</b>。<br/>登录后方可查询公司风险分、等级、Top3驱动与三年趋势。</div>
   </div>
 </div>
 
@@ -127,7 +127,7 @@ const NEW_INDS = ['新能源','建筑业'];
 function doLogin(){
   const u=document.getElementById('user').value.trim();
   const p=document.getElementById('pwd').value.trim();
-  if(u==='20260001' && p==='20261015'){
+  if(u==='202364069' && p==='20261015'){
     sessionStorage.setItem('sc_login','1');
     document.getElementById('login').classList.add('hidden');
     document.getElementById('app').classList.remove('hidden');

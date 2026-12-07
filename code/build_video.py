@@ -31,7 +31,7 @@ slides = [
     {
         "title": "题目E：上市公司财务风险预警与可解释记分卡",
         "lines": [
-            "学号-姓名 ｜ 随机种子 20261015",
+            "202364069-王锐 ｜ 随机种子 20261015",
             "预测时点：第 t 年年报披露后 → 预测第 t+1 年风险警示",
             "数据：80家公司 × 3年 = 240条；正类 63 条，占 26.25%",
             "三步交付：S1 手算与泄漏排查 ｜ S2 建模验证 ｜ S3 变更与记分卡",
@@ -93,7 +93,7 @@ def make_slide(idx: int, progress: float) -> Image.Image:
     # 底部进度条
     d.rectangle([60, H - 72, W - 60, H - 58], fill="#DCE3EA")
     d.rectangle([60, H - 72, 60 + int((W - 120) * progress), H - 58], fill="#2F7DB8")
-    d.text((60, H - 48), f"总进度 {progress * 100:.1f}% ｜ 学号-姓名 ｜ 非投资建议", font=font_small, fill="#6B7280")
+    d.text((60, H - 48), f"总进度 {progress * 100:.1f}% ｜ 202364069-王锐 ｜ 非投资建议", font=font_small, fill="#6B7280")
     return img
 
 
