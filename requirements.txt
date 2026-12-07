@@ -1,0 +1,9 @@
+pandas>=2.2
+numpy>=1.26
+scikit-learn>=1.5
+matplotlib>=3.8
+reportlab>=4.2
+pillow>=10.0
+imageio>=2.34
+imageio-ffmpeg>=0.5
+pypdf>=5.0

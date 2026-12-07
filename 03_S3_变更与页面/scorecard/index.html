@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>财务风险可解释记分卡｜题目E</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --ink:#1f2937; --muted:#6b7280;
+    --line:#e5e7eb; --brand:#1f4e79; --brand2:#2f7db8; --warn:#c00000;
+    --ok:#0f766e;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  #login{position:fixed;inset:0;background:linear-gradient(135deg,#1f4e79,#2f7db8);display:flex;align-items:center;justify-content:center;z-index:99}
+  .login-card{width:380px;background:#fff;border-radius:14px;padding:32px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+  .login-card h1{margin:0 0 6px;font-size:22px;color:var(--brand)}
+  .login-card p{margin:0 0 22px;color:var(--muted);font-size:13px}
+  label{display:block;font-size:13px;margin:14px 0 6px;color:#374151}
+  input,select,button{font-family:inherit}
+  input,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px;outline:none}
+  input:focus,select:focus{border-color:var(--brand2);box-shadow:0 0 0 3px rgba(47,125,184,.12)}
+  button{width:100%;margin-top:22px;padding:11px;border:0;border-radius:8px;background:var(--brand);color:#fff;font-size:15px;cursor:pointer}
+  button:hover{background:#173c5c}
+  .err{color:var(--warn);font-size:13px;min-height:18px;margin-top:8px}
+  .hint{font-size:12px;color:var(--muted);margin-top:16px;line-height:1.7;background:#f8fafc;padding:10px;border-radius:8px}
+  header{background:var(--brand);color:#fff;padding:18px 32px;display:flex;justify-content:space-between;align-items:center}
+  header h1{font-size:19px;margin:0}
+  header .sub{font-size:12px;opacity:.85;margin-top:4px}
+  header button{width:auto;margin:0;background:rgba(255,255,255,.16)}
+  main{max-width:1120px;margin:26px auto;padding:0 20px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:18px;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+  .query{display:grid;grid-template-columns:2fr 1fr auto;gap:12px;align-items:end}
+  .query button{margin:0;height:42px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+  .kpi{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:16px}
+  .kpi .t{font-size:12px;color:var(--muted)}
+  .kpi .v{font-size:26px;font-weight:700;margin-top:6px;color:var(--brand)}
+  .kpi .v.red{color:var(--warn)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  h2{font-size:16px;margin:0 0 14px;color:var(--brand)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+  th{background:#f8fafc;color:#374151;font-weight:600}
+  .bar{height:8px;background:#e5e7eb;border-radius:4px;overflow:hidden;margin-top:6px}
+  .bar>i{display:block;height:100%;background:var(--brand2)}
+  .driver{padding:10px 0;border-bottom:1px dashed var(--line)}
+  .driver:last-child{border-bottom:0}
+  .driver .name{font-size:14px;font-weight:600}
+  .driver .val{float:right;font-size:13px;color:var(--muted)}
+  .driver .desc{font-size:12px;color:var(--muted);margin-top:3px}
+  .note{font-size:12px;color:var(--muted);line-height:1.8;background:#fff7ed;border-left:3px solid #f59e0b;padding:12px;border-radius:6px}
+  .hidden{display:none}
+  @media(max-width:850px){.query{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="login">
+  <div class="login-card">
+    <h1>财务风险可解释记分卡</h1>
+    <p>题目E｜上市公司财务风险预警 · 演示登录</p>
+    <label>学号</label>
+    <input id="user" value="20260001" autocomplete="username" />
+    <label>密码</label>
+    <input id="pwd" type="password" value="20261015" autocomplete="current-password" />
+    <div class="err" id="err"></div>
+    <button onclick="doLogin()">登录系统</button>
+    <div class="hint">演示账号：学号 <b>20260001</b>，密码 <b>20261015</b>。<br/>登录后方可查询公司风险分、等级、Top3驱动与三年趋势。</div>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+  <header>
+    <div>
+      <h1>财务风险可解释记分卡</h1>
+      <div class="sub">随机种子 20261015 ｜ 数据口径：v2合并样本（含增量公司与新标签口径）｜ 非投资建议</div>
+    </div>
+    <button onclick="doLogout()">退出登录</button>
+  </header>
+  <main>
+    <div class="panel">
+      <h2>公司查询</h2>
+      <div class="query">
+        <div><label>公司编号 / 名称</label><input id="q" list="companies" placeholder="例如：E001 或 盛智能股份" onkeydown="if(event.key==='Enter')query()"/><datalist id="companies"></datalist></div>
+        <div><label>年度</label><select id="year"><option>2025</option><option>2024</option><option>2023</option></select></div>
+        <button onclick="query()">查询风险分</button>
+      </div>
+    </div>
+
+    <div class="panel" id="result">
+      <h2>查询结果</h2>
+      <div class="grid">
+        <div class="kpi"><div class="t">公司</div><div class="v" id="kName">—</div></div>
+        <div class="kpi"><div class="t">风险分（0—100）</div><div class="v" id="kScore">—</div><div class="bar"><i id="kBar" style="width:0%"></i></div></div>
+        <div class="kpi"><div class="t">预警等级</div><div class="v" id="kGrade">—</div></div>
+        <div class="kpi"><div class="t">决策阈值</div><div class="v" id="kTh">—</div></div>
+      </div>
+      <div class="two" style="margin-top:20px">
+        <div>
+          <h2>Top3 风险驱动因素</h2>
+          <div id="drivers"></div>
+        </div>
+        <div>
+          <h2>三年风险趋势</h2>
+          <table><thead><tr><th>年度</th><th>风险分</th><th>等级</th><th>行业</th></tr></thead><tbody id="trend"></tbody></table>
+        </div>
+      </div>
+      <div class="note" id="warn" style="margin-top:18px"></div>
+    </div>
+  </main>
+</div>
+
+<script src="data.js"></script>
+<script>
+const D = window.SCORECARD_DATA;
+const CN = {
+  receivables_turnover:'应收账款周转率', interest_coverage:'利息保障倍数', current_ratio:'流动比率',
+  revenue_growth:'营业收入增长率', quick_ratio:'速动比率', log_assets:'总资产规模(log)',
+  debt_ratio:'资产负债率', inventory_turnover:'存货周转率', audit_opinion:'非标审计意见',
+  pledge_ratio:'控股股东质押比例', log_employees:'员工规模(log)', profit_growth:'净利润增长率',
+  cash_ratio:'现金比率', cash_to_debt:'现金负债比', asset_turnover:'总资产周转率',
+  roe:'净资产收益率', ocf_to_debt:'经营现金流负债比', roa:'总资产收益率',
+  ocf_to_assets:'经营现金流资产比', gross_margin:'销售毛利率', ocf_margin:'经营现金流利润率',
+  net_margin:'销售净利率'
+};
+const NEW_INDS = ['新能源','建筑业'];
+function doLogin(){
+  const u=document.getElementById('user').value.trim();
+  const p=document.getElementById('pwd').value.trim();
+  if(u==='20260001' && p==='20261015'){
+    sessionStorage.setItem('sc_login','1');
+    document.getElementById('login').classList.add('hidden');
+    document.getElementById('app').classList.remove('hidden');
+    init();
+  }else{
+    document.getElementById('err').textContent='学号或密码错误，请使用演示账号登录。';
+  }
+}
+function doLogout(){sessionStorage.removeItem('sc_login');document.getElementById('app').classList.add('hidden');document.getElementById('login').classList.remove('hidden');}
+function init(){
+  const ids=[...new Set(D.records.map(r=>r.id))].sort();
+  document.getElementById('companies').innerHTML=ids.map(i=>`<option value="${i}">${i}</option>`).join('');
+  document.getElementById('kTh').textContent=(D.threshold*100).toFixed(0)+'分';
+}
+function query(){
+  const q=document.getElementById('q').value.trim().toUpperCase();
+  const y=parseInt(document.getElementById('year').value,10);
+  let rec=D.records.find(r=>(r.id.toUpperCase()===q || r.name.includes(q)) && r.year===y);
+  if(!rec){alert('未找到该公司该年度记录，请检查编号或年度。');return;}
+  const score=+(rec.score*100).toFixed(1);
+  document.getElementById('kName').textContent=rec.id+' '+rec.name;
+  document.getElementById('kScore').textContent=score.toFixed(1);
+  document.getElementById('kBar').style.width=Math.min(100,Math.max(0,score))+'%';
+  document.getElementById('kGrade').textContent=rec.grade;
+  document.getElementById('kGrade').className='v '+((rec.grade==='高风险'||rec.grade==='较高风险')?'red':'');
+  document.getElementById('drivers').innerHTML=rec.drivers.map((d,i)=>{
+    const v=d.contribution;
+    const word=v>0?'推高风险':'降低风险';
+    return `<div class="driver"><span class="name">${i+1}. ${CN[d.feature]||d.feature}</span><span class="val">${v>=0?'+':''}${v.toFixed(3)}</span><div class="desc">标准化贡献值，${word}；对应字段 ${d.feature}</div></div>`;
+  }).join('');
+  const trend=D.records.filter(r=>r.id===rec.id).sort((a,b)=>b.year-a.year);
+  document.getElementById('trend').innerHTML=trend.map(r=>`<tr><td>${r.year}</td><td>${(r.score*100).toFixed(1)}</td><td>${r.grade}</td><td>${r.industry}</td></tr>`).join('');
+  document.getElementById('warn').innerHTML=NEW_INDS.includes(rec.industry)
+    ? '⚠ 该公司所属行业为增量样本中的未见行业，模型外推不确定性较高，风险分仅作初筛，必须人工复核。<br/>'
+    : '';
+  document.getElementById('warn').innerHTML+='风险分由逻辑回归概率线性映射至0—100，等级按20/40/60/80分切分；本结果基于历史模拟数据，不构成违约概率或投资建议。';
+}
+if(sessionStorage.getItem('sc_login')==='1'){document.getElementById('login').classList.add('hidden');document.getElementById('app').classList.remove('hidden');init();}
+</script>
+</body>
+</html>

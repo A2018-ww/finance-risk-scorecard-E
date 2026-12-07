@@ -1,0 +1,4 @@
+﻿公司编号,行业,风险概率,风险分,Top1,Top2,Top3,说明
+E072,消费服务,0.973,97.3,profit_growth(+2.171),debt_ratio(+0.901),pledge_ratio(+0.372),贡献=标准化特征z×模型系数；正值推高风险分
+E007,医药生物,0.4654,46.5,pledge_ratio(+0.483),ocf_to_debt(-0.450),interest_coverage(-0.329),贡献=标准化特征z×模型系数；正值推高风险分
+E078,制造业,0.0001,0.0,current_ratio(-2.049),quick_ratio(-1.915),cash_ratio(-1.492),贡献=标准化特征z×模型系数；正值推高风险分

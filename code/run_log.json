@@ -1,0 +1,69 @@
+{
+  "S1": "done",
+  "S2": {
+    "AUC": 0.9185,
+    "Recall": 0.9524,
+    "Precision": 0.5,
+    "F1": 0.6557,
+    "Accuracy": 0.7375,
+    "TP": 20,
+    "FN": 1,
+    "FP": 20,
+    "TN": 39,
+    "cost_5to1": 25,
+    "n": 80
+  },
+  "threshold": 0.53,
+  "S3": {
+    "new_industries": [
+      "建筑业",
+      "新能源"
+    ],
+    "affected": 11,
+    "v2_metrics": {
+      "AUC": 0.85,
+      "Recall": 0.8,
+      "Precision": 0.4444,
+      "F1": 0.5714,
+      "Accuracy": 0.76,
+      "TP": 16,
+      "FN": 4,
+      "FP": 20,
+      "TN": 60,
+      "cost_5to1": 40,
+      "n": 100
+    },
+    "excl_metrics": {
+      "AUC": 0.8407,
+      "Recall": 0.7895,
+      "Precision": 0.4286,
+      "F1": 0.5556,
+      "Accuracy": 0.7474,
+      "TP": 15,
+      "FN": 4,
+      "FP": 20,
+      "TN": 56,
+      "cost_5to1": 40,
+      "n": 95
+    },
+    "ext_metrics": {
+      "AUC": 0.5882,
+      "Recall": 0.5,
+      "Precision": 0.2,
+      "F1": 0.2857,
+      "Accuracy": 0.7368,
+      "TP": 1,
+      "FN": 1,
+      "FP": 4,
+      "TN": 13,
+      "cost_5to1": 9,
+      "n": 19
+    },
+    "threshold": 0.53
+  },
+  "figures": [
+    "图1_阈值代价曲线.png",
+    "图2_ROC曲线.png",
+    "图3_Top5驱动因素.png"
+  ]
+}
