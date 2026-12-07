@@ -17,7 +17,7 @@ git push -u origin main
 
 ## 在线记分卡
 
-- 已发布并验证：https://risk-scorecard-e.app.workbuddy.host/?sharecode=RSH3PLXRVQ
+- 已发布并验证：https://risk-scorecard-wangrui.app.workbuddy.host/?sharecode=HJ66VTZKOE
 - 演示账号：学号 `202364069`，密码 `20261015`
 - 应用管理：WorkBuddy「设置—数据管理—应用」
 

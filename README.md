@@ -43,3 +43,5 @@ python code/build_video.py       # 3—5分钟MP4演示视频
 ## 合规声明
 
 数据为课程提供的模拟脱敏数据。风险分是逻辑回归概率的线性映射排序分，不是违约概率，不构成投资建议或授信决策。
+
+- 在线链接：https://risk-scorecard-wangrui.app.workbuddy.host/?sharecode=HJ66VTZKOE
