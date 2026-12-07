@@ -97,10 +97,31 @@ doc.addPageTemplates([PageTemplate(id="all", frames=[frame], onPage=page_num)])
 
 S = []
 # ---------------- 封面 ----------------
+cover_fields = Table(
+    [["姓\u3000\u3000名：", "王锐"],
+     ["年\u3000\u3000级：", "2023级"],
+     ["专\u3000\u3000业：", "大数据管理与应用2班"],
+     ["学\u3000\u3000号：", "202364069"],
+     ["指导教师：", "孙智广"]],
+    colWidths=[4.2 * cm, 10.5 * cm], hAlign="CENTER",
+)
+cover_fields.setStyle(TableStyle([
+    ("FONTNAME", (0, 0), (-1, -1), "SimHei"),
+    ("FONTSIZE", (0, 0), (-1, -1), 11.5),
+    ("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#B8C4CE")),
+    ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+    ("ALIGN", (0, 0), (0, -1), "LEFT"),
+    ("ALIGN", (1, 0), (1, -1), "CENTER"),
+    ("LEFTPADDING", (0, 0), (0, -1), 10),
+    ("RIGHTPADDING", (0, 0), (0, -1), 6),
+    ("TOPPADDING", (0, 0), (-1, -1), 7),
+    ("BOTTOMPADDING", (0, 0), (-1, -1), 7),
+]))
+
 S += [Spacer(1, 3.2 * cm), P("《人工智能工具应用实践》期末大作业", cover_sub), Spacer(1, 0.5 * cm),
       P("题目E", cover_title), P("上市公司财务风险预警与可解释记分卡", cover_title),
       Spacer(1, 1.2 * cm),
-      Paragraph("姓名：王锐<br/>年级：23级<br/>专业班级：23级大数据（金融大数据分析方向）班<br/>学号：202364069<br/>指导教师：—", cover_meta),
+      cover_fields,
       Spacer(1, 1.5 * cm),
       T([["报告文件", "202364069-王锐-题目E_上市公司财务风险预警与可解释记分卡.pdf"],
          ["交付包", "202364069-王锐-题目E_上市公司财务风险预警与可解释记分卡.zip"],
